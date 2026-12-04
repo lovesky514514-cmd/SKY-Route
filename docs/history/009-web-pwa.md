@@ -1,0 +1,7 @@
+# v0.7.0 · Web/PWA 优先
+
+2026-12-04. Local commit `053736a`, tag `v0.7.0`. Existing v0.6 StudyPlanner source remains unchanged; new `apps/web` generates a static site with relative assets, manifest, icons, static-only service worker, browser-local IndexedDB study backup adapter and responsive mobile layout.
+
+- Preserves course grid, XLSX/HTML/CSV/JSON parsing and human confirmation, long-term/recurring tasks, scheduling, focus, ledger, growth route and local intent model. Web build disables unsupported desktop/remote model settings; image/PDF/binary XLS recognition remains in the local companion. No file upload or shared server backups, no account/cloud sync. Growth route export remains separate.
+- Tests: Python 449/449, JS 67/67, original Node 20/20, new Web Node 5/5, Chromium inline UI regression passed including actual XLSX/HTML/CSV and 390px layout. Six real static HTTP resource checks passed. Browser navigation blocked by environment; storage/service worker tests use doubles. Actual HTTPS, installed PWA, offline restart and real origin IndexedDB NOT RUN.
+- This is a PWA, not a native WeChat mini program. No live deployment or AppID. Original Hexust attribution and upstream Apache-2.0 license retained. Static and full source ZIPs delivered in chat. Remote commit records milestone only; full source and exact local history have not yet been pushed. Existing remote standalone preview is not this build.
