@@ -1,0 +1,9 @@
+# v0.9.1 · 问卷驱动自主调研交付
+
+2026-12-04. Local commit `43ed51eb6c655836c1365098251e3dbf6c115678`, tag `v0.9.1`. Full local source, Git bundle and Web/Research deployment ZIP delivered separately.
+
+- Questionnaire sends only school, major and entry year to same-origin research service; local goals, available time and learning evidence remain in browser. Source-aware plan preview and explicit confirmation retain original StudyPlanner workspace.
+- Four official school seeds/snapshots: Changchun University of Science and Technology, ShanghaiTech University, Tsinghua University and Huazhong University of Science and Technology. Source year mismatch does not produce course practice suggestions. HTML and bounded PDF text extraction, candidate credits with provenance, no automatic graduation qualification assertion. Captcha not bypassed.
+- Optional operator-configured Brave search adapter and official-domain registry. Students do not provide API keys or curriculum files. Unknown school coverage not equivalent to national automatic verification.
+- 449 existing Python + 16 research Python + 112 JS/Web + 20 StudyPlanner Node tests = 597 passed. Real synthetic PDF fixture parsed using pdftotext; browser questionnaire and eight integration groups passed with network/storage substitutes. Six static HTTP resources and research POST served locally. Four runtime public probes failed DNS; actual public online retrieval and search API not verified. Independent official web source checks recorded as snapshots, never live runtime success.
+- Deploy with `python apps/research/server.py` (built static files included), port 4188; Windows/Linux launchers and Dockerfile included. Docker build, public HTTPS, native WeChat mini-program and installed PWA remain unverified. No paid service enabled. Hexust attribution retained. This commit records the milestone, not the full integrated source synchronization.
