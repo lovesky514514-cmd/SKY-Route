@@ -3849,7 +3849,7 @@
             localStorage.setItem(THEME_KEY, v); applyTheme(); renderSettings(); });
         $('#setSchoolClock').onclick = () => { closeMask('setMask'); openSchoolClock(); };
         $('#setProfile').onclick = () => { closeMask('setMask'); modern.profileStart(); };
-        $('#setGuide').onclick = () => { closeMask('setMask'); startCoach(true); };
+        $('#setGuide').onclick = () => { closeMask('setMask'); window.SkyGuide.open(); };
         $('#setNotify').onclick = () => { if (notifyEnabled()) {
             localStorage.removeItem(NOTIFY_KEY);
             renderSettings();
@@ -4021,8 +4021,7 @@
     let coachReplay = false;
     function showWelcomeIfFirst() { if (!modernProfile.configured && !localStorage.getItem("sp-v32-profile-skipped"))
         modern.profileStart(true);
-    else if (isWelcomeFirst())
-        startCoach(false); }
+    }
     function startCoach(replay) {
         coachScrollTry = 0;
         coachReplay = replay;
@@ -4493,8 +4492,7 @@
         renderFocus();
     } }
     const modern = StudyModern.create({ esc, scope: () => scope, profile: () => modernProfile, setProfile: p => { modernProfile = cleanProfile({ ...p, configured: true }); }, tasks: () => tasks, records: measuredRecords, today: () => toKey(today()), addDate: (d, n) => toKey(addDays(new Date(d + 'T00:00:00'), n)), plan: planDays, render, navigate: setModule, openGoal: openTask, saveTask: modernSaveTask, toggle: modernToggle, remove: modernRemove, addLog: modernAddLog, recover: modernRecover, applyProfile: modernApplyProfile, afterInitialProfile: applied => { if (!applied)
-            localStorage.setItem("sp-v32-profile-skipped", "1"); if (!localStorage.getItem("sp-studio-guide-v3"))
-            startCoach(false); }, focus: modernFocus, freeFocus: openFocusPick });
+            localStorage.setItem("sp-v32-profile-skipped", "1"); }, focus: modernFocus, freeFocus: openFocusPick });
     applyTheme();
     $$(".si-ico[data-ico]").forEach(el => { const svg = ICONS[el.dataset.ico]; if (svg)
         el.innerHTML = svg; });
