@@ -1,0 +1,1 @@
+StudyPlanner 原始构想：Hexust。原版第一方代码 Apache-2.0，许可证见 LICENSE。SKY Route 为融合开发；发布权属待确认。
