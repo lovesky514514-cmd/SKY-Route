@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SKY Route">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#3D5BD9"/>
+  <!-- A single ascending trail, with four milestones including the destination. -->
+  <path d="M123 377 H203 C241 377 267 351 267 318 S242 259 203 259 H191 C160 259 139 239 139 211 S163 161 193 161 H338" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="123" cy="377" r="29" fill="#FFFFFF"/>
+  <circle cx="123" cy="377" r="12" fill="#3D5BD9"/>
+  <circle cx="263" cy="318" r="27" fill="#FFFFFF"/>
+  <circle cx="263" cy="318" r="11" fill="#3D5BD9"/>
+  <circle cx="141" cy="211" r="27" fill="#FFFFFF"/>
+  <circle cx="141" cy="211" r="11" fill="#3D5BD9"/>
+  <!-- The final milestone is a north star, rather than a fixed graduation endpoint. -->
+  <path d="M350 86 Q361 86 365 102 L377 134 409 146 Q425 150 425 161 Q425 172 409 176 L377 188 365 220 Q361 236 350 236 Q339 236 335 220 L323 188 291 176 Q275 172 275 161 Q275 150 291 146 L323 134 335 102 Q339 86 350 86Z" fill="#FCE3A0" stroke="#3D5BD9" stroke-width="12" stroke-linejoin="round"/>
+</svg>

@@ -52,8 +52,9 @@ body {
   height: 30px;
   flex: none;
   border-radius: 11px;
-  background: linear-gradient(145deg,var(--accent),#6d8aed);
-  box-shadow: inset 0 -4px 0 #fff2;
+  background: url("../icon.svg") center / contain no-repeat;
+  border-radius: 0;
+  box-shadow: none;
 }
 .side-nav {
   display: grid;

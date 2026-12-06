@@ -1,12 +1,25 @@
-# 天途导航・SKY-Route｜大学生动态成长导航系统，伴你四年
+<div align="center">
 
-**天途导航，伴你四年。**
+  <img src="icon.svg" alt="天途导航图标" width="120" height="120">
 
-从入学到毕业，把学业、竞赛、科研和未来方向串联成一条可持续调整的成长路线。
+  <h1>天途导航・SKY-Route｜大学生动态成长导航系统，伴你四年</h1>
 
-[在线体验](https://lovesky514514-cmd.github.io/SKY-Route/) · [项目立项书](docs/project-charter.md) · [研发记录](docs/history/) 
+  <p><strong>天途导航，伴你四年。</strong></p>
 
-![Version](https://img.shields.io/badge/version-v0.14.3-3D5BD9) ![Platform](https://img.shields.io/badge/platform-Web%20%2F%20PWA-398B73)
+  <p>从入学到毕业，把学业、竞赛、科研和未来方向串联成一条可持续调整的成长路线。</p>
+
+  <p>
+    <a href="https://lovesky514514-cmd.github.io/SKY-Route/">在线体验</a> ·
+    <a href="docs/project-charter.md">项目立项书</a> ·
+    <a href="docs/history/">研发记录</a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/version-v0.14.3-3D5BD9" alt="Version">
+    <img src="https://img.shields.io/badge/platform-Web%20%2F%20PWA-398B73" alt="Platform">
+  </p>
+
+</div>
 
 ## 项目简介
 
