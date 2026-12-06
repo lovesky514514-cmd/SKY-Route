@@ -1,0 +1,6 @@
+# v0.14.2 · All-navigation shell regression
+
+- Isolate shared content stacking context from fixed sidebar, sticky desktop title and noninteractive mask. Desktop mask uses 12px solid + 12px fade; mobile sticky rail gets its own 10px fade while page title remains in normal flow. Theme tokens retained.
+- Short desktop rail scrolls internally; mobile desktop-style sweep is disabled because its hardcoded offset does not match the responsive navigation. Existing reveal animation remains. No business feature changes.
+- Local Chromium: 6 actual navigation modules (route, announcements, today, home, ledger, schedule) × light/dark × four viewports (1366×650, 768×650, 390×750, 320×600) = 48 cases passed. Route generated using actual questionnaire and expanded; announcements from local catalog; all six pages truly scrolled. Checked hit testing, opaque background, fade, stacking context, menu toggling, document horizontal overflow, and mobile nav visibility. Extra 1366×480 check confirmed last nav item and settings accessible. Zero page errors. Network/storage substitutes and reduced-motion mode used. Actual Pages publication, native storage and normal-motion browser regression not verified in this round.
+- Bump service worker cache version; do not clear personal study data.
