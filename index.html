@@ -69,12 +69,13 @@
   <div class="body">
     <aside class="sidebar">
       <div class="brand">SKY Route</div>
-      <nav class="side-nav" id="sideNav">
-        <button class="side-item on" data-module="today"><span class="si-ico" data-ico="list"></span><span class="si-label">今日</span></button>
+      <nav class="side-nav" id="sideNav">        <button class="side-item on" data-module="route"><span class="si-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v7a5 5 0 0 0 5 5h7M12 5h7v7"/></svg></span><span class="si-label">成长路线</span></button>
+        <button class="side-item" data-module="announcements"><span class="si-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v12H8l-4 4zM8 9h8M8 13h6"/></svg></span><span class="si-label">公告</span></button>
+
+        <button class="side-item" data-module="today"><span class="si-ico" data-ico="list"></span><span class="si-label">今日</span></button>
         <button class="side-item" data-module="home"><span class="si-ico" data-ico="layers"></span><span class="si-label">计划</span><span class="si-badge hidden" id="dailyBadge"></span></button>
         <button class="side-item" data-module="ledger"><span class="si-ico" data-ico="chart"></span><span class="si-label">账本</span></button>
         <button class="side-item" data-module="schedule"><span class="si-ico" data-ico="calendar"></span><span class="si-label">课程表</span></button>
-        <button class="side-item" data-module="route"><span class="si-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v7a5 5 0 0 0 5 5h7M12 5h7v7"/></svg></span><span class="si-label">成长路线</span></button>
       </nav>
       <div class="side-foot"><button class="studio-setting web-only" id="webInstall" type="button" hidden>安装应用</button>
         <div class="sf-row"><span class="sf-dot"></span>连续 <b id="streakN">0</b> 天打卡</div>
@@ -85,7 +86,7 @@
     </aside>
 
     <main class="main">
-      <div class="studio-header"><div class="content-head"><h2 id="modTitle">今日</h2></div>  <div class="topbar">
+      <div class="studio-header"><div class="content-head"><h2 id="modTitle">成长路线</h2></div>  <div class="topbar">
     <div class="top-actions">
       <button class="btn primary" id="btnAdd">+ 新建主任务</button>
       <div class="menu-wrap">
@@ -439,6 +440,7 @@
 <script src="src/route-inference.js"></script>
 <script src="src/route-model.js"></script>
 <script src="src/route-ui.js"></script>
+<script src="src/announcements.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

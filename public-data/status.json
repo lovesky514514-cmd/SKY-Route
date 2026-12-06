@@ -1,1 +1,11 @@
-{"attemptedOnline":false,"schools":3196,"pagesRead":0,"requestsAttempted":0,"catalogMode":"snapshot","diagnostics":[],"profileProbes":[]}
+{
+  "attemptedOnline": false,
+  "schools": 3196,
+  "pagesRead": 0,
+  "requestsAttempted": 0,
+  "catalogMode": "snapshot",
+  "diagnostics": [],
+  "profileProbes": [],
+  "manualWebReviewAt": "2026-12-06",
+  "noticeCount": 11
+}

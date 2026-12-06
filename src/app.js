@@ -521,10 +521,7 @@
         render();
         queueBackup();
         $('.wrap')?.removeAttribute('inert');
-        if (!modernProfile.configured && !localStorage.getItem('sp-v32-profile-skipped'))
-            modern.profileStart(true);
-        else if (!localStorage.getItem('sp-studio-guide-v3'))
-            startCoach(false);
+        if (scope !== "route" && scope !== "announcements" && !studyOnboardingShown) { studyOnboardingShown = true; showWelcomeIfFirst(); }
     } }
     function openBackupPanel() {
         const snaps = listSnaps();
@@ -714,8 +711,9 @@
         toast("备份已下载");
     }
     let tasks = load();
-    let scope = "today";
-    let activeModule = "today";
+    let scope = "route";
+    let activeModule = "route";
+    let studyOnboardingShown = false;
     const savedModern = readModern();
     let modernProfile = cleanProfile(savedModern.profile), modernSessions = cleanSessions(savedModern.sessions);
     let dailyExpanded = false; /* 每日任务：默认只展示「今天」这一张日程卡，点展开才看未来 7 天 */
@@ -1001,9 +999,16 @@
         }
         syncBadges();
         renderFocus();
+        if (scope === "announcements") {
+            setHead(scope);
+            SkyAnnouncements.render($("#view"), {navigate: setModule});
+            renderBackup();
+            save();
+            return;
+        }
         if (scope === "route") {
             setHead(scope);
-            SkyRouteUI.render($("#view"), { draft: routeDraft, evidence: id => RouteEngine.studyEvidence(id, tasks, measuredRecords()) });
+            SkyRouteUI.render($("#view"), { draft: routeDraft, evidence: id => RouteEngine.studyEvidence(id, tasks, measuredRecords()), navigate: setModule });
             renderBackup();
             save();
             return;
@@ -1043,8 +1048,9 @@
             $("#view").classList.add("plan-pane");
         else
             $("#view").classList.remove("plan-pane");
-        const titles = { today: "今日", home: "学习计划", ledger: "时间账本", month: "月度报告", schedule: "课程表", route: "成长路线" };
+        const titles = { today: "今日", home: "学习计划", ledger: "时间账本", month: "月度报告", schedule: "课程表", route: "成长路线", announcements: "公告" };
         $("#modTitle").textContent = titles[m] || "主页面";
+        $("#btnAdd").style.visibility = ["route", "announcements"].includes(m) ? "hidden" : "visible";
         $("#wb").classList.toggle("single", m !== "home");
         const showMain = (m === "home");
         $("#filters").classList.toggle("hidden", !showMain);
@@ -1061,10 +1067,11 @@
         if (m === "daily" || m === "long")
             m = "home"; /* 旧入口兼容：每日/长期都归到主页面 */
         activeModule = m;
-        scope = ["today", "ledger", "month", "schedule", "route"].includes(m) ? m : "home";
+        scope = ["today", "ledger", "month", "schedule", "route", "announcements"].includes(m) ? m : "home";
         if (m === "home")
             dailyExpanded = false; /* 每次回到主页面右栏先只看今天 */
         render();
+        if (scope === "today" && backupReady && !studyOnboardingShown) { studyOnboardingShown = true; showWelcomeIfFirst(); }
         if (previous !== scope) {
             window.scrollTo(0, 0);
             studioTransition();
