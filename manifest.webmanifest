@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "SKY Route",
-  "short_name": "SKY Route",
+  "name": "天途导航・SKY-Route",
+  "short_name": "天途导航",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -21,5 +21,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "description": "大学生动态成长导航系统，伴你四年"
 }
