@@ -45,21 +45,13 @@
         localStorage.setItem('sp-school-period-times', JSON.stringify(schoolTimes));
     }
     catch { } }
-    function defaultClasses() { return []; } /* 测试版：课程表默认空，由用户自己填 */
+    function defaultClasses() { return []; } /* 课程表由用户录入或导入。 */
     const CLS_KEY = "sp-test-classes";
     const VAC_KEY = "sp-test-vacations";
     const MK_KEY = "sp-test-makeups";
     const PRESET_KEY = "sp-test-presets-v1";
     const ONBOARD_KEY = "sp-test-onboard-v1";
     const WELCOME_KEY = "sp-test-welcome-v1";
-    function isWelcomeFirst() {
-        try {
-            return !localStorage.getItem(WELCOME_KEY);
-        }
-        catch (e) {
-            return false;
-        }
-    }
     function markWelcomed() {
         try {
             localStorage.setItem(WELCOME_KEY, "1");
@@ -1252,7 +1244,7 @@
     function renderDaily(inRight) {
         /* inRight=true 时把完整每日任务渲染进双栏右栏；false 时渲染进 #view（保留给内部跳转兼容） */
         const BOX = inRight ? "#wbRight" : "#view";
-        /* 原来这里漏了 schedOffset，「上一周 / 下一周」只改标题不动内容 —— 补上 */
+        /* 周视图按当前偏移量生成。 */
         const plan = planDays(7, schedOffset);
         const allDaily = tasks.filter(t => t.kind === "daily" && !t.temp);
         const dv = dailyVisible(true);
@@ -1736,12 +1728,7 @@
         openSubs.add(tid);
         render();
     }
-    /* 拖拽改时间
-       把任务块拖到某个空档上即改期。
-       · 自己安排的（pin）：直接改这条 pin 的日期与开始时间。
-       · 自动排出来的（循环任务 / 冲刺任务）：在目标时段钉一条 pin，同时把原日期记为「跳过」，
-         这样 planDays 不会在原处再排一次（循环任务的锚点按周期对齐，跳过一天不影响后续相位）。
-       不碰排课算法本身。 */
+    /* 拖拽：手动安排更新固定时段，自动安排改为新时段。 */
     function moveBlock(spec, toDate, toStart) {
         const a = String(spec || "").split("|");
         const kind = a[0], id = a[1], fromDate = a[2], fromStart = a[3];
@@ -3675,19 +3662,6 @@
     }
     /* 通用操作 / Utilities */
     $("#btnAdd").addEventListener("click", () => openTask());
-    $("#coachNext").addEventListener("click", () => {
-        coachStep++;
-        if (coachStep >= COACH_STEPS.length)
-            endCoach();
-        else
-            renderCoachStep();
-    });
-    $("#coachSkip").addEventListener("click", endCoach);
-    window.addEventListener("resize", () => {
-        const m = $("#coachMask");
-        if (m && m.classList.contains("on"))
-            renderCoachStep();
-    });
     $("#btnClsAdd").addEventListener("click", () => {
         CLASSES = readClassDraft();
         CLASSES.push({ day: 1, p1: 1, p2: 2, name: "", room: "", w1: 1, w2: 16 });
@@ -3946,299 +3920,13 @@
         } };
     }
     $('#navSettings').addEventListener('click', openSettings);
-    /* 启动页 Welcome Desk */
-    const SPLASH_KEY = "sp-test-splash";
-    const SPLASH_STREAK_KEY = "sp-test-splash-streak";
-    const SPLASH_STREAK_NEED = 3;
-    let splashTimers = [], splashClosed = false, splashSettled = false;
-    let pendingToast = "";
-    /* 启动页盖着的时候 toast 看不见，先攒着，遮罩撤掉再弹 */
-    function toastSoon(msg) {
-        if (document.getElementById("splash")) {
-            pendingToast = msg;
-            return;
-        }
-        toast(msg);
-    }
-    function splashPref() {
-        try {
-            return JSON.parse(localStorage.getItem(SPLASH_KEY) || "{}") || {};
-        }
-        catch (e) {
-            return {};
+    /* 学习画像：首次进入学习工作台时打开，产品引导由 SkyGuide 管理。 */
+    function showWelcomeIfFirst() {
+        if (!modernProfile.configured && !localStorage.getItem("sp-v32-profile-skipped")) {
+            modern.profileStart(true);
         }
     }
-    function saveSplashPref(patch) {
-        const next = Object.assign({}, splashPref(), patch);
-        try {
-            localStorage.setItem(SPLASH_KEY, JSON.stringify(next));
-        }
-        catch (e) { }
-        return next;
-    }
-    function splashStreak(n) {
-        try {
-            if (n === undefined)
-                return (+localStorage.getItem(SPLASH_STREAK_KEY)) || 0;
-            localStorage.setItem(SPLASH_STREAK_KEY, String(n));
-        }
-        catch (e) { }
-        return n === undefined ? 0 : n;
-    }
-    function splashLine() {
-        const d = today();
-        const wd = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.getDay()];
-        const dEl = $("#spDate");
-        if (dEl)
-            dEl.textContent = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + wd;
-        const sEl = $("#spSubline");
-        if (!sEl)
-            return;
-        let n = 0, cls = 0, vac = null;
-        try {
-            const plan = planDays(1, 0);
-            const d0 = plan && plan.days && plan.days[0];
-            if (d0) {
-                n = d0.items.length + d0.pins.length;
-                cls = d0.cls.length;
-                vac = d0.vac;
-            }
-        }
-        catch (e) { }
-        const parts = [n ? ("今天有 " + n + " 项日程") : "今天还没有排程"];
-        if (cls)
-            parts.push(cls + " 节课");
-        if (vac)
-            parts.push(vac);
-        sEl.textContent = parts.join(" · ");
-    }
-    const COACH_STEPS = [
-        { sel: "#btnAdd", title: "第一步 · 建一个主任务", desc: "把要完成的事放进来，设好截止日期。日程会自动帮你排时间。", side: "below" },
-        { sel: '.side-item[data-module="schedule"]', title: "第二步 · 填开学日期和课程表", desc: "先填第一周  周一，再导入课程表，系统才知道哪些时间有空。", side: "right" },
-        { sel: '.side-item[data-module="today"]', title: "第三步 · 每日学习与打卡", desc: "在今日页面开始专注、完成任务，并查看实际学习时长。", side: "right" }
-    ];
-    let coachStep = 0, coachScrollTry = 0;
-    let coachReplay = false;
-    function showWelcomeIfFirst() { if (!modernProfile.configured && !localStorage.getItem("sp-v32-profile-skipped"))
-        modern.profileStart(true);
-    }
-    function startCoach(replay) {
-        coachScrollTry = 0;
-        coachReplay = replay;
-        coachStep = 0;
-        const m = $("#coachMask");
-        if (!m)
-            return;
-        m.classList.add("on");
-        renderCoachStep();
-    }
-    function renderCoachStep() {
-        const st = COACH_STEPS[coachStep];
-        const hole = $("#coachHole"), tip = $("#coachTip");
-        const target = document.querySelector(st.sel);
-        if (!target || target.offsetParent === null) {
-            endCoach();
-            return;
-        }
-        const r0 = target.getBoundingClientRect();
-        /* 目标不在视口内（小窗口/滚动区）：尝试滚动一次；仍不可见则高亮框固定在视口顶部 */
-        if ((r0.top < 0 || r0.top > window.innerHeight - 30) && coachScrollTry < 1) {
-            coachScrollTry++;
-            if (target.scrollIntoView)
-                target.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
-            setTimeout(() => renderCoachStep(), 300);
-            return;
-        }
-        const offscreen = r0.top < 0 || r0.top > window.innerHeight - 30;
-        const r = offscreen ? { top: 56, left: Math.min(r0.left, window.innerWidth - 120), right: Math.min(r0.right, window.innerWidth - 12), bottom: 100, width: Math.min(r0.width, 110) } : r0;
-        const pad = 7;
-        hole.style.top = (r.top - pad) + "px";
-        hole.style.left = (r.left - pad) + "px";
-        hole.style.width = (r.width + pad * 2) + "px";
-        hole.style.height = ((r.bottom - r.top) + pad * 2) + "px";
-        hole.classList.remove("coach-pulse");
-        void hole.offsetWidth;
-        hole.classList.add("coach-pulse");
-        $("#coachCount").textContent = (coachStep + 1) + " / " + COACH_STEPS.length;
-        $("#coachTitle").textContent = st.title;
-        $("#coachDesc").textContent = st.desc;
-        $("#coachNext").textContent = coachStep === COACH_STEPS.length - 1 ? "完成" : "下一步 →";
-        const tw = Math.min(286, window.innerWidth - 24), th = 150, gap = 16, vw = window.innerWidth, vh = window.innerHeight;
-        let left, top;
-        if (st.side === "right") {
-            left = r.right + gap;
-            top = r.top - 12;
-        }
-        else if (st.side === "left") {
-            left = r.left - tw - gap;
-            top = r.top - 12;
-        }
-        else {
-            left = r.left;
-            top = r.bottom + gap + 8;
-            if (top + th > vh)
-                top = r.top - th - gap;
-        }
-        /* 目标可能在滚动区外：先把它滚进视口，再把气泡夹在视口内 */
-        if ((r.top < 0 || r.bottom > vh) && coachScrollTry < 2) {
-            coachScrollTry++;
-            if (target.scrollIntoView)
-                target.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
-            setTimeout(() => renderCoachStep(), 320);
-            return;
-        }
-        coachScrollTry = 0;
-        left = Math.min(Math.max(12, left), vw - tw - 12);
-        top = Math.min(Math.max(12, top), vh - th - 12);
-        tip.style.left = left + "px";
-        tip.style.top = top + "px";
-    }
-    function endCoach() {
-        markWelcomed();
-        localStorage.setItem("sp-studio-guide-v3", "1");
-        const m = $("#coachMask");
-        if (m)
-            m.classList.remove("on");
-    }
-    function splashRelease() {
-        const wrap = document.querySelector(".wrap");
-        if (wrap) {
-            wrap.removeAttribute("inert");
-            wrap.removeAttribute("aria-hidden");
-        }
-        if (pendingToast) {
-            const m = pendingToast;
-            pendingToast = "";
-            toast(m);
-        }
-        setTimeout(showWelcomeIfFirst, 260);
-    }
-    function splashPlay(compact) {
-        const el = $("#splash");
-        if (!el)
-            return;
-        if (compact)
-            el.classList.add("compact");
-        const T = compact ? { settle: 640 } : { settle: 1300 };
-        /* 40ms 后再挂类，确保「变化前」样式已被计算，过渡才会真的播 */
-        splashTimers.push(setTimeout(() => { el.classList.add("ready", "chars-on"); }, 40));
-        splashTimers.push(setTimeout(() => { el.classList.add("settled"); splashSettled = true; }, T.settle));
-        splashTimers.push(setTimeout(() => {
-            const b = $("#spToday");
-            if (b) {
-                try {
-                    b.focus({ preventScroll: true });
-                }
-                catch (e) { }
-            }
-        }, T.settle + 620));
-        /* 保险：无论逐字动画有没有跑完，2.5s 后强制标题可见 */
-        splashTimers.push(setTimeout(() => { el.classList.add("chars-in"); }, T.settle + 1200));
-    }
-    function splashInstant() {
-        if (splashClosed)
-            return;
-        splashTimers.forEach(t => clearTimeout(t));
-        splashTimers = [];
-        const el = $("#splash");
-        if (el)
-            el.classList.add("instant", "settled", "chars-in");
-        splashSettled = true;
-        const b = $("#spToday");
-        if (b) {
-            try {
-                b.focus({ preventScroll: true });
-            }
-            catch (e) { }
-        }
-    }
-    function splashInit() {
-        const el = $("#splash");
-        if (!el)
-            return;
-        if (splashPref().enabled === false) {
-            el.remove();
-            setTimeout(showWelcomeIfFirst, 120);
-            return;
-        }
-        /* 网页版关不掉标签页，按钮文案降级，不假装能退出 */
-        const api = window.desktopAPI;
-        if (!(api && api.quit)) {
-            const lbl = $("#spQuitLbl");
-            if (lbl)
-                lbl.textContent = "关闭欢迎页";
-        }
-        splashLine();
-        const wrap = document.querySelector(".wrap");
-        if (wrap) {
-            wrap.setAttribute("inert", "");
-            wrap.setAttribute("aria-hidden", "true");
-        }
-        const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
-        let compact = false;
-        if (!reduced && splashPref().autoShorten !== false && splashStreak() >= SPLASH_STREAK_NEED)
-            compact = true;
-        if (reduced)
-            splashInstant();
-        else
-            splashPlay(compact);
-    }
-    function splashToToday() {
-        setModule("daily");
-        schedOffset = 0;
-        setTimeout(() => {
-            const col = $("#view .day-col.today");
-            if (col && col.scrollIntoView)
-                col.scrollIntoView({ block: "nearest", inline: "start" });
-        }, 80);
-    }
-    function splashGo(action) {
-        if (splashClosed)
-            return;
-        splashClosed = true;
-        splashTimers.forEach(t => clearTimeout(t));
-        splashTimers = [];
-        const wrapAct = document.querySelector('.sp-act[data-act="' + action + '"]');
-        if (wrapAct)
-            wrapAct.classList.add("pressed");
-        /* 路由先切好，遮罩淡出时用户直接看到目标页，不闪 */
-        if (action === "today") {
-            splashToToday();
-            splashStreak(splashStreak() + 1);
-        }
-        else
-            splashStreak(0);
-        if (action === "settings")
-            setTimeout(openSettings, 70);
-        const el = $("#splash");
-        setTimeout(() => {
-            if (el)
-                el.classList.add("out");
-            setTimeout(() => { if (el)
-                el.remove(); splashRelease(); }, 280);
-        }, 110);
-    }
-    function splashQuit() {
-        const api = window.desktopAPI;
-        if (!(api && api.quit)) {
-            splashGo("quit");
-            return;
-        }
-        const c = $("#spConfirm");
-        if (!c) {
-            splashGo("quit");
-            return;
-        }
-        c.classList.add("on");
-        const y = $("#spQuitYes");
-        if (y) {
-            try {
-                y.focus({ preventScroll: true });
-            }
-            catch (e) { }
-        }
-    }
-    /* 主界面「退出」按钮：仅桌面版（有 desktopAPI.quit）有效；网页版在初始化时隐藏按钮 */
+    /* 桌面退出前保存数据；网页端隐藏此入口。 */
     function appQuit() {
         const api = window.desktopAPI;
         if (!(api && api.quit))
@@ -4265,116 +3953,6 @@
             catch (e) { }
         }
     }
-    function splashBind() {
-        const el = $("#splash");
-        if (!el)
-            return;
-        const g = (sel, fn) => { const b = $(sel); if (b)
-            b.addEventListener("click", fn); };
-        g("#spToday", () => splashGo("today"));
-        g("#spSetup", () => splashGo("settings"));
-        g("#spQuit", () => splashQuit());
-        g("#spQuitNo", () => {
-            const c = $("#spConfirm");
-            if (c)
-                c.classList.remove("on");
-            const q = $("#spQuit");
-            if (q) {
-                try {
-                    q.focus();
-                }
-                catch (e) { }
-            }
-        });
-        g("#spQuitYes", () => {
-            const api = window.desktopAPI;
-            splashGo("quit");
-            if (!(api && api.quit))
-                return;
-            /* 退出前把待落盘的改动刷掉（localStorage 落盘是 debounce 的，直接退会丢最后一次改动） */
-            let fired = false;
-            const once = () => { if (!fired) {
-                fired = true;
-                try {
-                    api.quit();
-                }
-                catch (e) { }
-            } };
-            setTimeout(once, 500);
-            try {
-                clearTimeout(dtTimer);
-                window.desktopAPI.saveData(snapshotJSON());
-            }
-            catch (e) { }
-            if (fileHandle) {
-                try {
-                    writeFile().then(once).catch(once);
-                }
-                catch (e) { }
-            }
-        });
-        document.addEventListener("keydown", e => {
-            const box = document.getElementById("splash");
-            if (!box || splashClosed)
-                return;
-            const conf = document.getElementById("spConfirm");
-            const inConf = !!(conf && conf.classList.contains("on"));
-            if (e.key === "Escape") {
-                e.preventDefault();
-                if (inConf) {
-                    conf.classList.remove("on");
-                    const q = $("#spQuit");
-                    if (q)
-                        q.focus();
-                    return;
-                }
-                splashQuit();
-                return;
-            }
-            if ((e.ctrlKey || e.metaKey) && e.key === ",") {
-                e.preventDefault();
-                splashGo("settings");
-                return;
-            }
-            if (e.key === "Enter") {
-                if (inConf) {
-                    e.preventDefault();
-                    const y = $("#spQuitYes");
-                    if (y)
-                        y.click();
-                    return;
-                }
-                const ae = document.activeElement;
-                if (ae && ae.tagName === "BUTTON")
-                    return;
-                e.preventDefault();
-                splashGo("today");
-                return;
-            }
-            if (e.key === "Tab") {
-                const list = Array.from(box.querySelectorAll("button"))
-                    .filter(b => {
-                    if (b.offsetParent === null)
-                        return false;
-                    if (getComputedStyle(b).visibility === "hidden")
-                        return false;
-                    const cf = b.closest(".sp-confirm");
-                    if (cf && !cf.classList.contains("on"))
-                        return false;
-                    return true;
-                });
-                if (!list.length)
-                    return;
-                e.preventDefault();
-                const i = list.indexOf(document.activeElement);
-                const nx = e.shiftKey ? list[(i <= 0 ? list.length : i) - 1] : list[(i + 1) % list.length];
-                try {
-                    nx.focus({ preventScroll: true });
-                }
-                catch (e2) { }
-            }
-        });
-    }
     $("#btnQuitYes").addEventListener("click", () => { closeMask("quitMask"); appQuit(); });
     /* 网页版没有退出能力，隐藏菜单里的「退出」项（仅桌面版显示） */
     if (!(window.desktopAPI && window.desktopAPI.quit)) {
@@ -4384,8 +3962,6 @@
     }
     window.addEventListener("keydown", e => {
         if ((e.ctrlKey || e.metaKey) && e.key === ",") {
-            if (document.getElementById("splash"))
-                return;
             e.preventDefault();
             openSettings();
         }
@@ -4496,9 +4072,8 @@
     applyTheme();
     $$(".si-ico[data-ico]").forEach(el => { const svg = ICONS[el.dataset.ico]; if (svg)
         el.innerHTML = svg; });
-    /* 测试版：不注入内置节假日/调课，那些是 2026 华大校历专属数据 */
+    /* 不预填特定学校的校历。 */
     focusLoad();
-    document.getElementById("splash")?.remove();
     render();
     $(".wrap")?.setAttribute("inert", "");
     initializeBackup();
@@ -4511,11 +4086,11 @@
     setInterval(focusTick, 1000);
     window.addEventListener("pagehide", checkpointFocus);
     if (focus && focus.running)
-        toastSoon("接着上次的专注继续计时：" + focus.title);
+        toast("接着上次的专注继续计时：" + focus.title);
     else if (focus && focus.pausedByReload)
-        toastSoon("上次的专注已自动暂停，点「继续」接着计");
+        toast("上次的专注已自动暂停，点「继续」接着计");
     if (bootMsg) {
-        toastSoon(bootMsg);
+        toast(bootMsg);
         bootMsg = "";
     }
     desktopPull();

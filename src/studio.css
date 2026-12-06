@@ -51,7 +51,6 @@ body {
   width: 30px;
   height: 30px;
   flex: none;
-  border-radius: 11px;
   background: url("../icon.svg") center / contain no-repeat;
   border-radius: 0;
   box-shadow: none;
@@ -628,17 +627,6 @@ body {
 }
 .focus-dock {
   z-index: 30;
-}
-.coach-tip {
-  border-radius: 20px;
-  padding: 18px;
-  box-shadow: var(--shadow-lg);
-}
-.coach-hole {
-  border-radius: 14px;
-}
-.coach-tip .ct-title {
-  font-size: 17px;
 }
 .v2-dialog .v2-wizard-question {
   animation: studio-in .34s var(--studio-ease);

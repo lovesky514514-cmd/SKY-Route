@@ -1,0 +1,23 @@
+# Local credentials and user data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+skyroute-route.json
+skyroute-backup*.json
+study-planner-backup*.json
+
+# Generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db

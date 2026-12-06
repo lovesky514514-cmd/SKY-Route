@@ -17,56 +17,8 @@
 <link rel="stylesheet" href="src/route.css">
 <link rel="stylesheet" href="src/web.css">
 <link rel="stylesheet" href="src/onboarding.css">
-<script>
-/* 关闭欢迎页时首帧就不渲染，避免闪一下；放在 head 里 CSS 已就绪 */
-(function(){ try{
-  var p = JSON.parse(localStorage.getItem("sp-test-splash") || "{}") || {};
-  document.documentElement.classList.add("no-splash");
-}catch(e){} })();
-</script>
 </head>
 <body>
-
-<!-- ===== 启动页 Welcome Desk ===== -->
-<div id="splash">
-  <div class="sp-bg"></div>
-  <div class="sp-glow"></div>
-  <div class="sp-center">
-    <div class="sp-hello" id="spHello"><span class="ch">欢</span><span class="ch">迎</span><span class="ch">回</span><span class="ch">来</span></div>
-    <div class="sp-meta">
-      <div class="sp-date" id="spDate">—</div>
-      <div class="sp-subline" id="spSubline">正在读取今天的安排…</div>
-    </div>
-    <div class="sp-acts">
-      <div class="sp-act" data-act="today">
-        <button class="sp-btn sp-primary" id="spToday" type="button">
-          <svg class="sp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8 19.4 12 7.5 19.2Z" fill="currentColor"/></svg>
-          <span class="sp-lbl">开始今天的日程</span><span class="sp-kbd">Enter</span>
-        </button>
-      </div>
-      <div class="sp-act" data-act="settings">
-        <button class="sp-btn sp-ghost" id="spSetup" type="button">
-          <svg class="sp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9.4M19.2 7H20M4 17h3.4M13.2 17H20"/><circle cx="16" cy="7" r="2.1"/><circle cx="10" cy="17" r="2.1"/></svg>
-          <span class="sp-lbl">设置</span><span class="sp-kbd">Ctrl ,</span>
-        </button>
-      </div>
-      <div class="sp-act" data-act="quit">
-        <button class="sp-btn sp-quit" id="spQuit" type="button">
-          <svg class="sp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v8"/><path d="M7.4 6.7a7 7 0 1 0 9.2 0"/></svg>
-          <span class="sp-lbl" id="spQuitLbl">离开</span><span class="sp-kbd">Esc</span>
-        </button>
-      </div>
-    </div>
-  </div>
-  <div class="sp-confirm" id="spConfirm">
-    <div class="sp-ct">确定离开计划表？</div>
-    <div class="sp-cd">看板会先存盘，下次打开还在</div>
-    <div class="sp-cbtn">
-      <button class="sp-btn sp-primary" id="spQuitYes" type="button" style="height:44px"><span class="sp-lbl" style="text-align:center">确定离开</span></button>
-      <button class="sp-btn sp-ghost" id="spQuitNo" type="button" style="height:44px"><span class="sp-lbl" style="text-align:center">取消</span></button>
-    </div>
-  </div>
-</div>
 
 <div class="wrap">
 
@@ -414,17 +366,6 @@
       <button class="btn" data-close="quitMask">取消</button>
       <button class="btn primary" id="btnQuitYes">确定退出</button>
     </div>
-  </div>
-</div>
-
-<!-- 首次使用透明分步引导 -->
-<div id="coachMask">
-  <div class="coach-hole" id="coachHole"></div>
-  <div class="coach-tip" id="coachTip">
-    <div class="ct-head"><span class="ct-count" id="coachCount"></span><button class="ct-skip" id="coachSkip">跳过</button></div>
-    <div class="ct-title" id="coachTitle"></div>
-    <div class="ct-desc" id="coachDesc"></div>
-    <div class="ct-foot"><button class="btn primary sm" id="coachNext">下一步</button></div>
   </div>
 </div>
 
