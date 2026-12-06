@@ -1,7 +1,12 @@
 /* Keep the accepted StudyPlanner visual system. Adapt navigation, not features. */
 .web-only[hidden]{display:none!important}
 html{overscroll-behavior-y:none}
-.studio-header{background:transparent;border-bottom:0}
+/* The sticky header must occlude scrolling content, in both themes.
+   Use the same page color rather than a separate visual card. */
+.studio-header{background:var(--bg);border-bottom:0}
+@media(min-width:681px){
+ .studio-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(to bottom,var(--bg),transparent);pointer-events:none}
+}
 @media(max-width:680px){
  .sidebar{position:sticky;top:0;height:auto;min-height:102px;padding-top:max(10px,env(safe-area-inset-top));grid-template-rows:32px 44px}
  .side-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
