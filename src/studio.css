@@ -47,13 +47,12 @@ body {
   font-size: 19px;
   font-weight: 750;
 }
-.brand:before {
+.brand-icon {
   width: 30px;
   height: 30px;
   flex: none;
-  background: url("../icon.svg") center / contain no-repeat;
-  border-radius: 0;
-  box-shadow: none;
+  object-fit: contain;
+  display: block;
 }
 .side-nav {
   display: grid;
@@ -710,7 +709,7 @@ body {
     font-size: 17px;
     height: 32px;
   }
-  .brand:before {
+  .brand-icon {
     width: 24px;
     height: 24px;
   }

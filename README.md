@@ -15,7 +15,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-v0.14.3-3D5BD9" alt="Version">
+    <img src="https://img.shields.io/badge/version-v0.14.5-3D5BD9" alt="Version">
     <img src="https://img.shields.io/badge/platform-Web%20%2F%20PWA-398B73" alt="Platform">
   </p>
 
@@ -70,7 +70,7 @@ flowchart TD
 
 ## 当前状态
 
-当前网页版本：**v0.14.3**。
+当前网页版本：**v0.14.5**。
 
 已上线网页采用公共资料快照与浏览器端规划。搜索入口可跳转外部搜索，但自动联网采集任务尚未完成部署；完整高校名单不代表所有学校官网、培养方案及毕业规则已核验。课程图谱仅在匹配资料可用时展示，公告资格与截止时间以主办方及学校原文为准。
 
